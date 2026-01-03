@@ -1,0 +1,100 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: skyblue;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+#game{
+    width: 400px;
+    height: 500px;
+    background: linear-gradient(#70c5ce, #ffffff);
+    border: 2px solid black;
+    position: relative;
+    overflow: hidden;
+    touch-action: manipulation;
+}
+
+/* START SCREEN */
+#startScreen{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* BIRD */
+#bird{
+    width: 60px;
+    height: 45px;
+    background-image: url("bird.png");
+    background-size: cover;
+    position: absolute;
+    top: 200px;
+    left: 60px;
+}
+
+/* PIPE */
+.pipe{
+    width: 70px;
+    position: absolute;
+    background: linear-gradient(
+        to right,
+        #0b6623 0%,
+        #138a36 25%,
+        #1faa59 50%,
+        #138a36 75%,
+        #0b6623 100%
+    );
+    border-left: 4px solid #064b1a;
+    border-right: 4px solid #064b1a;
+}
+
+.pipe.top{
+    top: 0;
+    transform: rotate(180deg);
+}
+
+.pipe.bottom{
+    bottom: 0;
+}
+
+/* PIPE LIP */
+.pipe::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -6px;
+    width: 82px;
+    height: 18px;
+    background: linear-gradient(
+        to right,
+        #0a5c20,
+        #1faa59,
+        #0a5c20
+    );
+    border: 2px solid #064b1a;
+}
+
+/* HUD */
+#hud{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
